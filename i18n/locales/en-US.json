@@ -1,0 +1,15 @@
+{
+  "hello": "Hello There!",
+  "agePhrase": " {age}-year-old",
+  "whoAmI": "I'm Edison, a{age} geek from Curitiba, Brazil, who's always looking for ways to improve people's lives through technology. Software is making the world a better place.",
+  "whatIDo": "I've been creating apps for mobile phones since the beginning of my professional career, over 12 years ago. I also work on everything needed to bring an app to life, like APIs, databases, admin panels and so on.",
+  "currentWork": "I'm currently developing experiences {'@'} {stapp}.",
+  "typeACommand": "Type a command below:",
+  "commandList": "(For a list of available commands, type \"{command}\")",
+  "availableCommands": "Available commands",
+  "commandNotFound": "command not found",
+  "commands": {
+    "help": "List the available commands",
+    "exit": "Exit the application"
+  }
+}
