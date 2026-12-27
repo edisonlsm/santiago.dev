@@ -10,7 +10,7 @@
       <br />
     </li>
     <li>{{ $t('typeACommand')}}</li>
-    <li>{{ $t('commandList')}}</li>
+    <li>{{ $t('commandList', { command: helpCommand.code }) }}</li>
     <li v-for="line in terminalLines">
       <MDC :value="line" />
     </li>
@@ -35,6 +35,15 @@ const defaultTexts = computed(() => [
   'hello', 'whoAmI', 'whatIDo', 'currentWork'
 ])
 
+const helpCommand = { code: 'help', run: generateHelp }
+const builtInCommands = [
+  helpCommand,
+  {
+    code: 'exit',
+    run: () => navigateTo('https://www.youtube.com/watch?v=oHg5SJYRHA0', { external: true })
+  }
+]
+
 const currentInputData = ref('')
 
 function focusTerminalInput() {
@@ -48,14 +57,10 @@ async function enterPressed() {
 
   if (rawCommand == '') return
 
-  if (rawCommand === 'help' || rawCommand === i18n.t('commands.help.code')) {
-    await generateHelp()
-    return;
-  }
-
-  if (rawCommand == 'exit') {
-    navigateTo('https://www.youtube.com/watch?v=oHg5SJYRHA0', { external:true });
-    return;
+  const command = builtInCommands.find(({ code }) => code === rawCommand)
+  if (command) {
+    await command.run()
+    return
   }
 
   const markdown = documents.value.get(rawCommand)
@@ -70,15 +75,9 @@ async function generateHelp() {
     })
   )
 
-  // Add fixed help and exit commands
-  helpData.push({
-    code: i18n.t('commands.help.code'),
-    info: i18n.t('commands.help.info')
-  })
-  helpData.push({
-    code: i18n.t('commands.exit.code'),
-    info: i18n.t('commands.exit.info')
-  })
+  for (const { code } of builtInCommands) {
+    helpData.push({ code, info: i18n.t(`commands.${code}`) })
+  }
 
   helpData.sort((a, b) => a.code.localeCompare(b.code))
 

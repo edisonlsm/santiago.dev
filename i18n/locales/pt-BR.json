@@ -5,17 +5,11 @@
   "whatIDo": "Crio aplicativos para celular desde o começo da minha carreira, que já dura mais de 10 anos. Também trabalho com tudo que é necessário para colocar um aplicativo no ar, como APIs, bancos de dados, painéis administrativos e etc.",
   "currentWork": "Atualmente, estou desenvolvendo experiências na {stapp}.",
   "typeACommand": "Digite um comando abaixo:",
-  "commandList": "(Para uma lista dos comandos disponíveis, digite \"help\")",
+  "commandList": "(Para uma lista dos comandos disponíveis, digite \"{command}\")",
   "availableCommands": "Comandos disponíveis",
   "commandNotFound": "comando não encontrado",
   "commands": {
-    "help": {
-      "code": "ajuda",
-      "info": "Lista os comandos disponíveis"
-    },
-    "exit": {
-      "code": "exit",
-      "info": "Sair da aplicação"
-    }
+    "help": "Lista os comandos disponíveis",
+    "exit": "Sair da aplicação"
   }
 }
