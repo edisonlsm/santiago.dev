@@ -38,6 +38,16 @@ yarn dev
 bun run dev
 ```
 
+## Birth date for builds
+
+Set `BIRTH_DATE` to a calendar date in `YYYY-MM-DD` format in a local
+`.env` file or as an encrypted Cloudflare Pages variable. Keep the actual
+date out of Git. The build calculates age using São Paulo time and publishes
+only the age. Both `npm run build` and `npm run generate` require this value.
+Set it for both Production and Preview in Cloudflare Pages. Local development
+can omit it, in which case the introduction leaves out the age.
+Regenerate the site to refresh the displayed age after a birthday.
+
 ## Cloudflare Pages
 
 Use the Node version in `.nvmrc` and run `npm ci` on a fresh checkout.

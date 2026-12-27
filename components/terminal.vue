@@ -2,6 +2,7 @@
   <ul class="max-w-prose" @click="focusTerminalInput()">
     <li v-for="text in defaultTexts">
       <i18n-t :keypath="text" tag="p" scope="global">
+        <template #age>{{ typeof age === 'number' ? $t('agePhrase', { age }) : '' }}</template>
         <template v-if="text === 'currentWork'" v-slot:stapp>
           <a class="underline cursor-pointer hover:text-white" href="https://stapp.studio" target="_blank" rel="noopener noreferrer">Stapp Studio</a>
         </template>
@@ -23,7 +24,8 @@ import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
 const i18n = useI18n()
 const documents = useDocuments()
-const hostname = useRuntimeConfig().public.siteHostname || useRequestURL().hostname
+const { age, siteHostname } = useRuntimeConfig().public
+const hostname = siteHostname || useRequestURL().hostname
 
 onMounted(() => {
   focusTerminalInput();
