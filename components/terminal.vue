@@ -11,8 +11,7 @@
     <li>{{ $t('typeACommand')}}</li>
     <li>{{ $t('commandList')}}</li>
     <li v-for="line in terminalLines">
-      <MDC v-if="typeof line === 'string'" :value="line" />
-      <ContentRenderer v-else :value="line" />
+      <MDC :value="line" />
     </li>
     <li>{{ `user@${hostname}` }} > {{ currentInputData }}<span class="blink">█</span></li>
   </ul>
@@ -20,9 +19,10 @@
 </template>
 
 <script setup lang="ts">
-import type { MarkdownParsedContent, ParsedContent } from '@nuxt/content';
+import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
 const i18n = useI18n()
+const documents = useDocuments()
 const hostname = computed(() => useRequestURL().hostname)
 
 onMounted(() => {
@@ -46,8 +46,8 @@ async function enterPressed() {
 
   if (rawCommand == '') return
 
-  if (rawCommand == 'help') {
-    generateHelp();
+  if (rawCommand === 'help' || rawCommand === i18n.t('commands.help.code')) {
+    await generateHelp()
     return;
   }
 
@@ -56,30 +56,17 @@ async function enterPressed() {
     return;
   }
 
-  try {
-    const commandContent = await queryContent(rawCommand).locale(i18n.locale.value).findOne()
-    terminalLines.value.push(commandContent as MarkdownParsedContent)
-  }
-  catch (e) {
-    terminalLines.value.push(`${hostname.value}: command not found: ${rawCommand}`)
-  }
+  const markdown = documents.value.get(rawCommand)
+  terminalLines.value.push(markdown ?? `${hostname.value}: ${i18n.t('commandNotFound')}: ${rawCommand}`)
 }
 
 async function generateHelp() {
-  // Get existing contents
-  const contents = await queryContent().locale(i18n.locale.value).find()
-
-  const helpData: {code: string, info: string}[] = [];
-
-  for (var ctt of contents) {
-    var mdCtt = ctt as MarkdownParsedContent;
-    
-    const cmd = {
-      code: mdCtt.title!,
-      info: mdCtt.description,
-    }
-    helpData.push(cmd);
-  }
+  const helpData = await Promise.all(
+    Array.from(documents.value, async ([code, markdown]) => {
+      const { data } = await parseMarkdown(markdown)
+      return { code, info: data.description ?? '' }
+    })
+  )
 
   // Add fixed help and exit commands
   helpData.push({
@@ -102,7 +89,7 @@ async function generateHelp() {
   terminalLines.value.push(outputStr)
 }
 
-const terminalLines: Ref<(string | MarkdownParsedContent)[]> = ref([])
+const terminalLines = ref<string[]>([])
 
 </script>
 

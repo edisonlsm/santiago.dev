@@ -8,8 +8,7 @@ export default defineNuxtConfig({
     '@nuxtjs/tailwindcss',
     '@nuxtjs/i18n',
     '@nuxtjs/google-fonts',
-    '@nuxtjs/mdc',
-    '@nuxt/content'
+    '@nuxtjs/mdc'
   ],
   vite: {
     plugins: [
@@ -24,20 +23,16 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'en',
+        language: 'en-US',
         file: 'en-US.json'
       },
       {
         code: 'pt-br',
+        language: 'pt-BR',
         file: 'pt-BR.json'
       }
     ],
-    lazy: true,
-    defaultLocale: 'en',
-
-  },
-  content: {
-    defaultLocale: 'en',
-    locales: ['en', 'pt-br']
+    defaultLocale: 'en'
   },
   googleFonts: {
     families: {

@@ -1,15 +1,15 @@
 <template>
   <footer class="flex-none bg-dark-grey text-light-grey font-bold p-2 flex justify-between">
     <div>
-      <div v-for="(locale, index) in $i18n.locales" :key="locale.code" class="inline-block">
+      <div v-for="(locale, index) in locales" :key="locale.code" class="inline-block">
         <!-- Display a pipe between the locales -->
         <span v-if="index > 0" class="px-1">|</span>
 
         <!-- The selected locale is not clickable -->
-        <span v-if="locale.code === $i18n.locale" class="font-bold underline">
+        <span v-if="locale.code === currentLocale" class="font-bold underline">
           {{ locale.code }}
         </span>
-        <span v-else class="cursor-pointer hover:underline" @click="changeLocale(locale.code)">
+        <span v-else class="cursor-pointer hover:underline" @click="setLocale(locale.code)">
           {{ locale.code }}
         </span>
       </div>
@@ -26,8 +26,7 @@
 </template>
 
 <script setup lang="ts">
-  const { setLocale } = useI18n()
-  import type { Locale } from '@intlify/core-base'
+  const { locales, locale: currentLocale, setLocale } = useI18n()
 
   const socialNetworks = ref([
     {
@@ -54,9 +53,4 @@
 
   const getSocialNetworkIcon = (name: string) => defineAsyncComponent(() => import(`../assets/icons/${name}.svg?component`))
 
-  async function changeLocale(locale: Locale) {
-    await setLocale(locale)
-    // Reload everything when we change the locale
-    await refreshNuxtData()
-  }
 </script>
