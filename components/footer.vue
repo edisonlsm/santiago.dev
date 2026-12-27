@@ -1,7 +1,7 @@
 <template>
   <footer class="flex-none bg-dark-grey text-light-grey font-bold p-2 flex justify-between">
     <div>
-      <div v-for="(locale, index) in locales" :key="locale.code" class="inline-block">
+      <div v-for="(locale, index) in sites" :key="locale.code" class="inline-block">
         <!-- Display a pipe between the locales -->
         <span v-if="index > 0" class="px-1">|</span>
 
@@ -9,9 +9,13 @@
         <span v-if="locale.code === currentLocale" class="font-bold underline">
           {{ locale.code }}
         </span>
-        <span v-else class="cursor-pointer hover:underline" @click="setLocale(locale.code)">
+        <a v-else-if="siteHostname" :href="`https://${locale.hostname}/`"
+          :hreflang="locale.language" class="hover:underline">
           {{ locale.code }}
-        </span>
+        </a>
+        <button v-else type="button" class="hover:underline" @click="setLocale(locale.code)">
+          {{ locale.code }}
+        </button>
       </div>
     </div>
     <div class="flex space-x-2">
@@ -26,7 +30,10 @@
 </template>
 
 <script setup lang="ts">
-  const { locales, locale: currentLocale, setLocale } = useI18n()
+  import { sites } from '../config/sites'
+
+  const { siteHostname } = useRuntimeConfig().public
+  const { locale: currentLocale, setLocale } = useI18n()
 
   const socialNetworks = ref([
     {

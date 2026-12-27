@@ -23,7 +23,7 @@ import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
 const i18n = useI18n()
 const documents = useDocuments()
-const hostname = computed(() => useRequestURL().hostname)
+const hostname = useRuntimeConfig().public.siteHostname || useRequestURL().hostname
 
 onMounted(() => {
   focusTerminalInput();
@@ -57,7 +57,7 @@ async function enterPressed() {
   }
 
   const markdown = documents.value.get(rawCommand)
-  terminalLines.value.push(markdown ?? `${hostname.value}: ${i18n.t('commandNotFound')}: ${rawCommand}`)
+  terminalLines.value.push(markdown ?? `${hostname}: ${i18n.t('commandNotFound')}: ${rawCommand}`)
 }
 
 async function generateHelp() {

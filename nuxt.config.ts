@@ -1,6 +1,12 @@
+import { resolve } from 'node:path'
+import { sites } from './config/sites'
 import svgLoader from 'vite-svg-loader'
 
-// https://nuxt.com/docs/api/configuration/nuxt-config
+const site = sites.find(({ code }) => code === process.env.SITE_LOCALE)
+if (process.env.SITE_LOCALE && !site) {
+  throw new Error(`Unknown SITE_LOCALE: ${process.env.SITE_LOCALE}`)
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
@@ -15,24 +21,19 @@ export default defineNuxtConfig({
       svgLoader(),
     ]
   },
+  app: site ? { head: { htmlAttrs: { lang: site.language } } } : {},
+  nitro: site ? { output: { publicDir: resolve('.cache', 'sites', site.code) } } : {},
+  runtimeConfig: {
+    public: { siteHostname: site?.hostname ?? '' }
+  },
   i18n: {
     experimental: {
       typedOptionsAndMessages: 'all'
     },
     strategy: 'no_prefix',
-    locales: [
-      {
-        code: 'en',
-        language: 'en-US',
-        file: 'en-US.json'
-      },
-      {
-        code: 'pt-br',
-        language: 'pt-BR',
-        file: 'pt-BR.json'
-      }
-    ],
-    defaultLocale: 'en'
+    locales: (site ? [site] : sites).map(({ code, language, file }) => ({ code, language, file })),
+    defaultLocale: site?.code ?? 'en',
+    ...(site && { detectBrowserLanguage: false })
   },
   googleFonts: {
     families: {

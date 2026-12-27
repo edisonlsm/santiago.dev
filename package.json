@@ -5,8 +5,10 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "generate": "node scripts/generate.mjs",
     "preview": "nuxt preview",
+    "preview:cloudflare": "wrangler pages dev dist --ip 127.0.0.1 --port 8788",
+    "test:cloudflare": "node scripts/check-pages.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
@@ -19,6 +21,8 @@
     "vue-router": "latest"
   },
   "devDependencies": {
-    "vite-svg-loader": "^5.1.0"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "vite-svg-loader": "^5.1.0",
+    "wrangler": "^4.177.0"
   }
 }
