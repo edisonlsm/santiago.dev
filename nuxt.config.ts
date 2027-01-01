@@ -1,7 +1,6 @@
 import { resolve } from 'node:path'
 import { calculateAge } from './config/age'
 import { sites } from './config/sites'
-import svgLoader from 'vite-svg-loader'
 
 const age = calculateAge(process.env.BIRTH_DATE)
 const site = sites.find(({ code }) => code === process.env.SITE_LOCALE)
@@ -25,11 +24,6 @@ export default defineNuxtConfig({
     '@nuxtjs/google-fonts',
     '@nuxtjs/mdc'
   ],
-  vite: {
-    plugins: [
-      svgLoader(),
-    ]
-  },
   app: site ? { head: { htmlAttrs: { lang: site.language } } } : {},
   nitro: site ? { output: { publicDir: resolve('.cache', 'sites', site.code) } } : {},
   runtimeConfig: {

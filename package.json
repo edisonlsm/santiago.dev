@@ -22,7 +22,6 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261223.1",
-    "vite-svg-loader": "^5.1.0",
     "wrangler": "^4.177.0"
   }
 }
