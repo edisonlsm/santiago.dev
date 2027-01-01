@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     }
   },
   devtools: { enabled: true },
+  tailwindcss: { viewer: false },
   modules: [
     '@nuxtjs/tailwindcss',
     '@nuxtjs/i18n',
