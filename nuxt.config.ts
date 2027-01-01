@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path'
 import { calculateAge } from './config/age'
 import { sites } from './config/sites'
@@ -18,9 +19,9 @@ export default defineNuxtConfig({
     }
   },
   devtools: { enabled: true },
-  tailwindcss: { viewer: false },
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
   modules: [
-    '@nuxtjs/tailwindcss',
     '@nuxtjs/i18n',
     '@nuxtjs/google-fonts',
     '@nuxtjs/mdc'
