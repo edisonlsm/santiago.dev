@@ -20,11 +20,9 @@
     </div>
     <div class="flex space-x-2">
       <a v-for="network in socialNetworks" :href="network.url" :key="network.name"
-        target="_blank" rel="noopener noreferrer" 
-        class="h-6 flex items-center">
-          <component class="h-4 w-4 inline-block fill-light-grey hover:fill-white" 
-          :is="getSocialNetworkIcon(network.iconName)" />
-      </a>
+        target="_blank" rel="noopener noreferrer" :aria-label="network.name"
+        class="h-6 flex items-center fill-light-grey hover:fill-white [&>svg]:size-4"
+        v-html="network.icon" />
     </div>
   </footer>
 </template>
@@ -32,32 +30,34 @@
 <script setup lang="ts">
   import { sites } from '../config/sites'
 
+  import githubIcon from '../assets/icons/github.svg?raw'
+  import linkedinIcon from '../assets/icons/linkedin.svg?raw'
+  import blueskyIcon from '../assets/icons/bluesky.svg?raw'
+  import xIcon from '../assets/icons/x.svg?raw'
+
   const { siteHostname } = useRuntimeConfig().public
   const { locale: currentLocale, setLocale } = useI18n()
 
-  const socialNetworks = ref([
+  const socialNetworks = [
     {
-      "name": "GitHub",
-      "iconName": "github",
-      "url": "https://github.com/edisonlsm/"
+      name: "GitHub",
+      icon: githubIcon,
+      url: "https://github.com/edisonlsm/"
     },
     {
-      "name": "LinkedIn",
-      "iconName": "linkedin",
-      "url": "https://www.linkedin.com/in/edisonsantiago/"
+      name: "LinkedIn",
+      icon: linkedinIcon,
+      url: "https://www.linkedin.com/in/edisonsantiago/"
     },
     {
-      "name": "Bluesky",
-      "iconName": "bluesky",
-      "url": "https://bsky.app/profile/edison.santiago.dev"
+      name: "Bluesky",
+      icon: blueskyIcon,
+      url: "https://bsky.app/profile/edison.santiago.dev"
     },
     {
-      "name": "X",
-      "iconName": "x",
-      "url": "https://x.com/edisonlsm"
+      name: "X",
+      icon: xIcon,
+      url: "https://x.com/edisonlsm"
     },
-  ])
-
-  const getSocialNetworkIcon = (name: string) => defineAsyncComponent(() => import(`../assets/icons/${name}.svg?component`))
-
+  ]
 </script>
